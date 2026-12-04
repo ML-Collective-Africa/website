@@ -14,6 +14,8 @@ export const LINKS = {
   feasibilityGuide: 'https://docs.google.com/document/d/1ENdOwOnd07CjRsncrfJr4j71WvLBMc1V_NUjj2nC3Ns/edit?tab=t.0',
   experimentsGuide: 'https://docs.google.com/document/d/19Cih95tbd_F2r8JPFsz-WyHnub6xPw4E7x7Smgk_lbA/edit?tab=t.0',
   focusGroupGuide: 'https://docs.google.com/document/d/12rsBuZQRX7zCwxVr70Tz0ao7JjWeE4TYakErQtgY46Q/edit?usp=sharing',
+  // Focus group updates deck. It fills itself from the moderators' slides form.
+  focusGroupUpdatesDeck: 'https://docs.google.com/presentation/d/1rc8ZHoyKzL2Vut9JcN_Y7sDwlRruE10IuL8_NsSu1x8',
   activeGroupsSlides:
     'https://docs.google.com/presentation/d/1if0ROCUJVQzLxI6n_eGgKQ-qezL5C5X2SwgH99OFYV0/edit?slide=id.p#slide=id.p',
   focusGroupUpdateForm: 'https://forms.gle/za4eL1Y4ogwtYaSJ8',

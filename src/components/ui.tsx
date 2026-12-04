@@ -181,3 +181,18 @@ export function WithTitles({ text }: { text: string }) {
     </>
   );
 }
+
+/** A Google Slides deck shown on the page. It fits any screen width and only
+    loads when someone scrolls near it. `deck` is the deck's address without /edit. */
+export function SlidesEmbed({ deck, title }: { deck: string; title: string }) {
+  return (
+    <div className="slides-embed">
+      <iframe
+        src={`${deck}/embed?start=false&loop=false&delayms=3000`}
+        title={title}
+        loading="lazy"
+        allowFullScreen
+      />
+    </div>
+  );
+}

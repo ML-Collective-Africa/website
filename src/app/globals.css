@@ -1468,3 +1468,26 @@ select.week__select {
   padding-right: 36px;
   cursor: pointer;
 }
+
+/* Google Slides shown on a page (SlidesEmbed in components/ui.tsx). The slide is
+   16:9 and Google's toolbar under it stays about 37px tall at any width, so the
+   frame is sized as slide plus toolbar, with no black bars on narrow screens. */
+.slides-embed {
+  width: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--placeholder-bg);
+}
+.slides-embed iframe {
+  display: block;
+  width: 100%;
+  height: calc(100cqw * 9 / 16 + 37px);
+  border: 0;
+}
+.slides-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

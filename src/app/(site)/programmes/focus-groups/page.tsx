@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Band, ButtonLink, Col, Intro, TwoCol } from '@/components/ui';
+import { Band, ButtonLink, Col, Intro, SlidesEmbed, TwoCol } from '@/components/ui';
 import { LINKS } from '@/content/links';
 import { getLinks } from '@/lib/cms';
 
@@ -141,6 +141,22 @@ export default async function FocusGroupsPage() {
             </p>
           </Col>
         </TwoCol>
+      </Band>
+
+      <Band white>
+        <div className="slides-section">
+          <h2 id="updates" className="h2">
+            Recent updates
+          </h2>
+          <p className="prose">
+            Slides from focus group updates and personal projects presented to the community. New ones appear here as
+            presenters share them.
+          </p>
+          <SlidesEmbed deck={LINKS.focusGroupUpdatesDeck} title="Focus group updates and personal projects, slides" />
+          <a className="arrow-link" href={`${LINKS.focusGroupUpdatesDeck}/edit?usp=sharing`} target="_blank" rel="noopener noreferrer">
+            Open in Google Slides <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </Band>
 
       <Band>
