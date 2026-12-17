@@ -23,6 +23,7 @@ export async function sharePhoto(_prev: ShareState, fd: FormData): Promise<Share
   if (str(fd, 'website')) return { ok: true, errors: [] };
 
   const caption = str(fd, 'caption', 200);
+  const describe = str(fd, 'describe', 300);
   const event = str(fd, 'event', 120);
   const name = str(fd, 'name', 120);
   const email = str(fd, 'email', 200);
@@ -48,8 +49,9 @@ export async function sharePhoto(_prev: ShareState, fd: FormData): Promise<Share
     const photo = file as File;
     const media = await payload.create({
       collection: 'media',
-      // A starting description for screen readers; an editor checks it when approving.
-      data: { alt: caption },
+      // What screen readers say for the image. Without one, the caption stands in
+      // until an editor writes a description when approving.
+      data: { alt: describe || caption },
       file: { data: Buffer.from(await photo.arrayBuffer()), mimetype: photo.type, name: photo.name, size: photo.size },
       overrideAccess: true,
     });

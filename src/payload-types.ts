@@ -513,7 +513,7 @@ export interface Showcase {
 export interface Gallery {
   id: number;
   /**
-   * A photo, or leave empty and add a YouTube link below.
+   * A photo, or leave empty and add a YouTube link below. For shared photos, click the photo to check its description for screen readers.
    */
   photo?: (number | null) | Media;
   /**

@@ -204,6 +204,25 @@ export function SharePhotoForm() {
             </div>
 
             <div className="field">
+              <label htmlFor="f-describe" className="field__label">
+                Describe the photo <span style={{ fontWeight: 400, color: 'var(--text-2)' }}>(optional)</span>
+              </label>
+              <span id="describe-hint" className="field__hint">
+                What someone would see in it, for people using screen readers.
+              </span>
+              <textarea
+                id="f-describe"
+                name="describe"
+                rows={2}
+                maxLength={300}
+                className="textarea"
+                placeholder="For example, Ada pointing at a chart on her poster while two people listen"
+                defaultValue={v('describe')}
+                aria-describedby="describe-hint"
+              />
+            </div>
+
+            <div className="field">
               <label htmlFor="f-event" className="field__label">
                 Where or when
               </label>

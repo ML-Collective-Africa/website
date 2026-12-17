@@ -210,7 +210,7 @@ export const Gallery: CollectionConfig = {
   defaultSort: '-sortDate',
   hooks: refreshHooks,
   fields: [
-    { name: 'photo', type: 'upload', relationTo: 'media', admin: { description: 'A photo, or leave empty and add a YouTube link below.' } },
+    { name: 'photo', type: 'upload', relationTo: 'media', admin: { description: 'A photo, or leave empty and add a YouTube link below. For shared photos, click the photo to check its description for screen readers.' } },
     {
       ...urlField('video', 'YouTube link', 'For videos. Make sure captions are turned on.'),
       validate: (v: string | null | undefined, { siblingData }: { siblingData: { photo?: unknown } }) => {
