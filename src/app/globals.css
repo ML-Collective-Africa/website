@@ -64,7 +64,7 @@
   --tint-fg: #006b40;
 }
 [data-section='life'] {
-  --accent: #47454f;
+  --accent: #17161c;
   --link: #47454f;
   --link-hover: #17161c;
   --tint: #eeedf1;
@@ -79,6 +79,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Links to a spot on a page land below the header that stays at the top. */
+  scroll-padding-top: 88px;
 }
 
 body {
@@ -314,6 +316,12 @@ img {
   color: var(--white);
   filter: brightness(0.88);
 }
+/* Darkening does nothing to near-black, so Life buttons lighten a touch on hover. */
+[data-section='life'] .btn--fill:hover {
+  filter: none;
+  background: #3a3842;
+  border-color: #3a3842;
+}
 .btn--outline {
   background: transparent;
   color: var(--accent);
@@ -379,8 +387,16 @@ img {
 
 .site-header {
   border-bottom: 1px solid var(--border);
-  position: relative;
+  /* Stays at the top while the page scrolls. Section tabs below it scroll away. */
+  position: sticky;
+  top: 0;
+  z-index: 40;
   background: var(--page);
+  transition: box-shadow 0.2s ease-out;
+}
+/* A soft shadow once the page has scrolled under it. */
+.site-header[data-scrolled='true'] {
+  box-shadow: 0 2px 12px rgba(23, 22, 28, 0.07);
 }
 .site-header__bar {
   display: flex;
@@ -579,6 +595,12 @@ img {
 .mobile-menu-wrap > * {
   overflow: hidden;
   min-height: 0;
+  /* The header stays put, so a long menu scrolls inside itself. */
+  max-height: calc(100dvh - 72px);
+}
+.mobile-menu-wrap[data-open='true'] > * {
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 @media (min-width: 861px) {
   .mobile-menu-wrap {
@@ -781,7 +803,7 @@ img {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
 }
 .row {
   display: grid;
@@ -845,7 +867,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
   padding-top: 16px;
 }
 .entry-grid h2,
@@ -887,7 +909,7 @@ img {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
   max-width: 960px;
 }
 .steps li {
@@ -916,7 +938,7 @@ img {
 /* ---------- Boxes ---------- */
 
 .callout {
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--border);
   background: var(--white);
   padding: 22px 24px;
   display: flex;
@@ -1236,7 +1258,7 @@ img {
 
 /* FAQ */
 .faq {
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
 }
 .faq details {
   border-bottom: 1px solid var(--border);
@@ -1490,4 +1512,15 @@ select.week__select {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+/* Preview of the chosen photo on Share a photo (SharePhotoForm.tsx) */
+.share-preview {
+  display: block;
+  max-width: min(100%, 360px);
+  max-height: 260px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--white);
 }

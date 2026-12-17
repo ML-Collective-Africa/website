@@ -7,7 +7,8 @@ import { ResearchList, ViewToggle, type View } from '@/components/ResearchList';
 import type { Paper } from '@/lib/types';
 import { paginate } from '@/lib/utils';
 
-const PER_PAGE = 5;
+// The grid shows rows of 3 (2 on medium screens), so 6 fills every row with no gaps.
+const PER_PAGE = { list: 5, grid: 6 } as const;
 const ALL_TOPICS = 'All topics';
 const ALL_YEARS = 'All years';
 
@@ -28,7 +29,7 @@ export function ResearchBrowser({ papers, topics, years }: { papers: Paper[]; to
     );
   }, [papers, query, topic, year]);
 
-  const { pages, current, items } = paginate(results, page, PER_PAGE);
+  const { pages, current, items } = paginate(results, page, PER_PAGE[view]);
   const hasFilters = topic !== ALL_TOPICS || year !== ALL_YEARS || query.trim() !== '';
   const clear = () => {
     setQuery('');
@@ -114,7 +115,13 @@ export function ResearchBrowser({ papers, topics, years }: { papers: Paper[]; to
             )}
           </div>
           <span className="hide-mobile">
-            <ViewToggle view={view} onChange={setView} />
+            <ViewToggle
+              view={view}
+              onChange={(v) => {
+                setView(v);
+                setPage(1);
+              }}
+            />
           </span>
         </div>
       </section>

@@ -169,7 +169,7 @@ export async function getShowcase(): Promise<ShowcaseSession[]> {
 }
 
 export async function getGallery(): Promise<GalleryItem[]> {
-  const docs = await all<import('@/payload-types').Gallery>('gallery', undefined, '-sortDate');
+  const docs = await all<import('@/payload-types').Gallery>('gallery', { review: { equals: 'approved' } }, '-sortDate');
   return docs.map((g) => {
     const img = image(g.photo);
     return {

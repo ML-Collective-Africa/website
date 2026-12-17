@@ -67,12 +67,17 @@ export default function Welcome() {
   const { user } = useAuth<{ name?: string; mustChangePassword?: boolean; role?: string }>();
   const first = user?.name?.split(' ')[0];
   const [waiting, setWaiting] = useState<number | null>(null);
+  const [photos, setPhotos] = useState<number | null>(null);
 
   useEffect(() => {
     fetch('/api/submissions?where[status][equals]=new&limit=0&depth=0', { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => setWaiting(typeof d?.totalDocs === 'number' ? d.totalDocs : null))
       .catch(() => setWaiting(null));
+    fetch('/api/gallery?where[review][equals]=waiting&limit=0&depth=0', { credentials: 'include' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setPhotos(typeof d?.totalDocs === 'number' ? d.totalDocs : null))
+      .catch(() => setPhotos(null));
   }, []);
 
   const tasks = TASKS.filter((t) => !t.superOnly || user?.role === 'super-admin');
@@ -100,6 +105,22 @@ export default function Welcome() {
           </strong>
           <span className="mlc-review__hint">
             {waiting ? 'Open one and set it to Approved to publish it, or Declined.' : 'Nothing waiting right now.'}
+          </span>
+        </span>
+        <span className="mlc-review__arrow" aria-hidden="true">→</span>
+      </Link>
+
+      <Link
+        href="/admin/collections/gallery?where[review][equals]=waiting"
+        className={`mlc-review mlc-review--photos${photos ? ' mlc-review--waiting' : ''}`}
+      >
+        <span className="mlc-review__count">{photos ?? '–'}</span>
+        <span>
+          <strong className="mlc-review__title">{photos === 1 ? 'Shared photo to review' : 'Shared photos to review'}</strong>
+          <span className="mlc-review__hint">
+            {photos
+              ? 'Check the photo and its description, then set it to Approved to show it in the Gallery.'
+              : 'Nothing waiting right now.'}
           </span>
         </span>
         <span className="mlc-review__arrow" aria-hidden="true">→</span>

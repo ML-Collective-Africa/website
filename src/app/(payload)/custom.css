@@ -507,3 +507,8 @@ button.mlc-task {
   display: flex;
   gap: 10px;
 }
+
+/* Second review row (shared photos) sits close under the first */
+.mlc-review--photos {
+  margin-top: -6px;
+}

@@ -505,7 +505,7 @@ export interface Showcase {
   createdAt: string;
 }
 /**
- * Photos and videos on the Gallery page. Each photo’s description (for screen readers) is set when you upload it.
+ * Photos and videos on the Gallery page. Photos people share through “Share a photo” arrive as Waiting for review and only appear once you set them to Approved. Check the photo’s description (for screen readers) before approving.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "gallery".
@@ -530,6 +530,12 @@ export interface Gallery {
    * Lists on the site show the newest date first.
    */
   sortDate: string;
+  review: 'approved' | 'waiting' | 'declined';
+  sharedBy?: string | null;
+  /**
+   * Only for questions about the photo. Never shown on the site.
+   */
+  sharedByEmail?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1093,6 +1099,9 @@ export interface GallerySelect<T extends boolean = true> {
   caption?: T;
   event?: T;
   sortDate?: T;
+  review?: T;
+  sharedBy?: T;
+  sharedByEmail?: T;
   updatedAt?: T;
   createdAt?: T;
 }

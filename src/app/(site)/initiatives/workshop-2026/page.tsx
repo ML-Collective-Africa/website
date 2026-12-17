@@ -12,7 +12,6 @@ export default function WorkshopPage() {
       <Intro
         title={
           <>
-            <span aria-hidden="true" className="indaba-rule" />
             <span className="indaba-eyebrow">2026 Workshop</span>
             <h1 className="h1">Whose Intelligence?</h1>
           </>

@@ -23,7 +23,7 @@ export function FaqColours({ className, children }: { className?: string; childr
 
   const onOut = (e: MouseEvent<HTMLDivElement>) => {
     const next = e.relatedTarget as Node | null;
-    if (current.current && !(next && current.current.contains(next))) current.current = null;
+    if (current.current && !(next instanceof Node && current.current.contains(next))) current.current = null;
   };
 
   return (

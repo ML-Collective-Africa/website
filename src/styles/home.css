@@ -412,7 +412,7 @@
 .paths {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
 }
 .paths__item {
   display: flex;
@@ -465,7 +465,7 @@
   margin: 0;
   padding: 0;
   grid-column: span 2;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
 }
 .home-wins__list li {
   display: flex;

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Pager } from '@/components/Pager';
-import { Intro, PlaceholderMedia } from '@/components/ui';
+import { ButtonLink, Intro, PlaceholderMedia } from '@/components/ui';
 import { getGallery } from '@/lib/cms';
 import { pageParam, paginate } from '@/lib/utils';
 
@@ -18,7 +18,11 @@ export default async function GalleryPage({ searchParams }: { searchParams: Prom
       <Intro
         title="Gallery"
         lead="Check out our members out in the world: starting grad school, interning, presenting posters, giving talks and more."
-      />
+      >
+        <div className="btn-row">
+          <ButtonLink href="/life/gallery/share">Share a photo</ButtonLink>
+        </div>
+      </Intro>
       <section className="band">
         <div className="wrap band__inner" style={{ paddingTop: 32, paddingBottom: 64, gap: 24 }}>
           <ul className="gallery">

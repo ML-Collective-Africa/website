@@ -201,9 +201,10 @@ export const Gallery: CollectionConfig = {
   labels: { singular: 'Gallery item', plural: 'Gallery' },
   admin: {
     useAsTitle: 'caption',
-    defaultColumns: ['caption', 'event', 'sortDate'],
+    defaultColumns: ['caption', 'event', 'review', 'sortDate'],
     group: 'Life at MLC Africa',
-    description: 'Photos and videos on the Gallery page. Each photo’s description (for screen readers) is set when you upload it.',
+    description:
+      'Photos and videos on the Gallery page. Photos people share through “Share a photo” arrive as Waiting for review and only appear once you set them to Approved. Check the photo’s description (for screen readers) before approving.',
   },
   access: editors,
   defaultSort: '-sortDate',
@@ -229,6 +230,37 @@ export const Gallery: CollectionConfig = {
     { name: 'caption', type: 'text', required: true },
     { name: 'event', type: 'text', required: true, admin: { placeholder: 'For example, Deep Learning Indaba 2026' } },
     sortDateField,
+    {
+      name: 'review',
+      label: 'On the site',
+      type: 'select',
+      required: true,
+      // Items added here in admin show straight away; shared photos wait for review.
+      defaultValue: 'approved',
+      options: [
+        { label: 'Approved: show it', value: 'approved' },
+        { label: 'Waiting for review', value: 'waiting' },
+        { label: 'Declined: never show it', value: 'declined' },
+      ],
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'sharedBy',
+      label: 'Shared by',
+      type: 'text',
+      admin: { position: 'sidebar', readOnly: true, condition: (data) => Boolean(data?.sharedBy) },
+    },
+    {
+      name: 'sharedByEmail',
+      label: 'Their email',
+      type: 'email',
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        condition: (data) => Boolean(data?.sharedByEmail),
+        description: 'Only for questions about the photo. Never shown on the site.',
+      },
+    },
   ],
 };
 

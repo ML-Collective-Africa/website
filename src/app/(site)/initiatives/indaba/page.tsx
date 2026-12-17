@@ -11,7 +11,6 @@ export default function IndabaPage() {
       <Intro
         title={
           <>
-            <span aria-hidden="true" className="indaba-rule" />
             <span className="indaba-eyebrow">Deep Learning Indaba</span>
             <h1 className="h1">Indaba presence</h1>
           </>

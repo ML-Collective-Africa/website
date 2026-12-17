@@ -51,7 +51,7 @@
   gap: 20px 24px;
   align-items: flex-end;
   padding: 20px 0;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
 .research-filters__selects {
@@ -87,7 +87,7 @@
   background: var(--tint);
 }
 .empty-state {
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
   padding: 48px 0;
   display: flex;
   flex-direction: column;
@@ -341,7 +341,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
   padding-top: 16px;
   font-size: 15px;
   line-height: 1.55;
@@ -377,7 +377,7 @@
   gap: 10px;
   min-height: 48px;
   padding: 0 16px;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--border);
   background: var(--white);
   border-radius: 3px;
   font-size: 15px;
@@ -437,7 +437,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
   padding-top: 28px;
 }
 .submit-done__icon {
@@ -554,7 +554,7 @@
 
 /* ---------- Internships.dc.html ---------- */
 .doc-embed {
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--border);
   background: var(--white);
   display: flex;
   flex-direction: column;
@@ -658,12 +658,6 @@
 }
 
 /* ---------- Indaba.dc.html and Workshop.dc.html ---------- */
-.indaba-rule {
-  display: block;
-  width: 56px;
-  height: 4px;
-  background: var(--ok);
-}
 .indaba-eyebrow {
   font-size: 14px;
   font-weight: 600;
@@ -674,7 +668,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
   gap: 28px 48px;
   padding: 32px 0;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
 }
 .indaba-year__head {
   display: flex;
@@ -836,7 +830,7 @@
   display: grid;
   grid-template-columns: 200px 1fr;
   gap: 16px 40px;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
   padding-top: 20px;
 }
 .session__date {
@@ -909,7 +903,7 @@
   max-width: 240px;
   display: flex;
   flex-direction: column;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
 }
 .wins-months__year {
   font-size: 13px;
@@ -962,7 +956,7 @@
   color: var(--body);
 }
 .wins-none {
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--border);
   padding-top: 20px;
   display: flex;
   flex-direction: column;

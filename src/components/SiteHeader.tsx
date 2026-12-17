@@ -27,7 +27,7 @@ function glideTo(e: MouseEvent<HTMLDivElement> | FocusEvent<HTMLDivElement>) {
 function glideOut(e: MouseEvent<HTMLDivElement> | FocusEvent<HTMLDivElement>) {
   const menu = e.currentTarget;
   const next = 'relatedTarget' in e ? (e.relatedTarget as Node | null) : null;
-  if (next && menu.contains(next)) return;
+  if (next instanceof Node && menu.contains(next)) return;
   menu.dataset.glide = 'off';
 }
 
@@ -38,6 +38,15 @@ function isIn(pathname: string, match: string) {
 export function SiteHeader() {
   const pathname = usePathname() ?? '/';
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Shadow under the header once the page scrolls beneath it.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Close the mobile menu after navigating.
   useEffect(() => setOpen(false), [pathname]);
@@ -50,7 +59,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-scrolled={scrolled}>
       <div className="wrap site-header__bar">
         <Link href="/" className="brand" aria-label="ML Collective Africa home">
           <Logo className="brand__logo" />
